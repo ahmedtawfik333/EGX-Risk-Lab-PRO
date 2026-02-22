@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EGX Risk Lab PRO</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Cover / Dashboard -->
+    <div id="dashboard">
+        <header>
+            <h1>EGX Risk Lab PRO</h1>
+            <select id="language-select">
+                <option value="en">English</option>
+                <option value="ar">العربية</option>
+            </select>
+        </header>
+
+        <!-- Portfolio Overview -->
+        <section id="portfolio-overview">
+            <div>Total Capital: <span id="total-capital">100000</span> EGP</div>
+            <div>Current Equity: <span id="current-equity">100000</span> EGP</div>
+            <div>Max Drawdown: <span id="max-drawdown">0</span>%</div>
+            <div>Current Risk %: <span id="current-risk">2</span>%</div>
+        </section>
+
+        <!-- Add Trade Form -->
+        <section id="add-trade">
+            <h2>Add Trade</h2>
+            <form id="trade-form">
+                <input type="text" id="stock-symbol" placeholder="Stock Symbol" required>
+                <input type="number" id="entry-price" placeholder="Entry Price" required>
+                <input type="number" id="stop-loss" placeholder="Stop Loss" required>
+                <input type="number" id="target-price" placeholder="Target Price" required>
+                <button type="submit">Add Trade</button>
+            </form>
+        </section>
+
+        <!-- Analytics Charts -->
+        <section id="analytics">
+            <canvas id="equity-chart"></canvas>
+            <canvas id="rr-chart"></canvas>
+        </section>
+
+        <!-- Trade Journal Table -->
+        <section id="trade-journal">
+            <h2>Trade Journal</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Stock</th>
+                        <th>Type</th>
+                        <th>Entry</th>
+                        <th>Stop Loss</th>
+                        <th>Target</th>
+                        <th>Risk %</th>
+                        <th>R:R</th>
+                        <th>Profit/Loss</th>
+                    </tr>
+                </thead>
+                <tbody id="trade-table-body">
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
